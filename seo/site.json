@@ -1,0 +1,53 @@
+{
+  "origin": "https://bonsolioreformas.com",
+  "language": "es-ES",
+  "theme_color": "#FFC400",
+  "business": {
+    "name": "Bonsolio Reformas",
+    "description": "Empresa de reformas en Valencia y alrededores.",
+    "locality": "Valencia",
+    "country": "ES",
+    "service_areas": ["Valencia"],
+    "legal_name": null,
+    "tax_id": null,
+    "address": null,
+    "telephone": null,
+    "whatsapp": "+34642933588",
+    "email": null,
+    "social_profiles": [],
+    "metrics": [],
+    "google_business_url": null,
+    "reviews": []
+  },
+  "pages": [
+    {
+      "path": "/",
+      "file": "index.html",
+      "type": "home",
+      "status": "published",
+      "content_updated_at": "2026-12-17",
+      "title": "Reformas en Valencia | Bonsolio Reformas",
+      "description": "Empresa de reformas en Valencia y alrededores. Reformas integrales, baños, cocinas y viviendas. Cuéntanos tu proyecto y solicita tu presupuesto.",
+      "primary_keyword": "reformas en Valencia",
+      "canonical": null,
+      "index": true,
+      "follow": true,
+      "og_title": "Reformas en Valencia | Bonsolio Reformas",
+      "og_description": "Transformamos viviendas y espacios en Valencia y alrededores. Descubre nuestros servicios y proyectos.",
+      "og_image": "img/og-home.jpg",
+      "og_image_width": 1200,
+      "og_image_height": 630,
+      "og_image_alt": "Bonsolio Reformas. Reformas en Valencia.",
+      "twitter_description": "Tu próximo proyecto empieza con Bonsolio Reformas."
+    }
+  ],
+  "redirects": [],
+  "media": {
+    "bonsolio-reformas-en-valencia.png": { "width": 1254, "height": 1254, "widths": [480, 768, 1254], "alt": "", "sizes": "(min-width: 1440px) 656px, (min-width: 800px) 46vw, (min-width: 500px) 440px, 94vw", "hero": true },
+    "galeria-sala.jpg": { "width": 1800, "height": 1200, "widths": [480, 960, 1800], "alt": "Salón luminoso con techo alto y suelo de madera.", "sizes": "(min-width: 1440px) 920px, (min-width: 720px) 80vw, 90vw" },
+    "galeria-bano.jpg": { "width": 1800, "height": 1201, "widths": [480, 960, 1800], "alt": "Baño con revestimiento blanco, lavabo y bañera.", "sizes": "(min-width: 1440px) 920px, (min-width: 720px) 80vw, 90vw" },
+    "galeria-cocina.jpg": { "width": 1800, "height": 1201, "widths": [480, 960, 1800], "alt": "Cocina con muebles blancos y encimera de madera.", "sizes": "(min-width: 1440px) 920px, (min-width: 720px) 80vw, 90vw" },
+    "galeria-piso.jpg": { "width": 1800, "height": 1200, "widths": [480, 960, 1800], "alt": "Operario realizando trabajos de pavimentación en un interior.", "sizes": "(min-width: 1440px) 920px, (min-width: 720px) 80vw, 90vw" }
+  },
+  "analytics": { "ga4_id": null, "gtm_id": null, "google_verification": null, "bing_verification": null }
+}

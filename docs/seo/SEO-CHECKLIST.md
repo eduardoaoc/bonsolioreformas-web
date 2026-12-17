@@ -1,0 +1,21 @@
+# Checklist — Foundation V1
+
+- [x] Auditoria do commit atual e preservação de stack.
+- [x] SEO somente nas seções existentes; respectivas ordens e cards mantidos.
+- [x] Title, description, canonical HTTPS .com, lang es-ES, robots, OG e Twitter com imagem existente.
+- [x] H1 único com texto integral; H2/H3 semânticos; navegação por âncoras existentes.
+- [x] JSON-LD `@graph` GeneralContractor, WebSite, WebPage sem dados falsos.
+- [x] Sitemap, robots e llms.txt gerados; filtros para drafts/noindex/duplicatas.
+- [x] Registro e gerador de redirects 301; teste HTTP no preview.
+- [x] Export estático com somente páginas publicadas e 404 real no preview.
+- [x] AVIF/WebP, `srcset`, `sizes`, dimensões, alt, hero prioritário, originais preservados.
+- [x] Analytics configurável e inativo até consentimento + ID aprovado. Google/Bing tokens suportados.
+- [x] Testes automatizados estáticos, validação de dados e status HTTP.
+- [ ] Captura e comparação visual nas 8 larguras; Chromium indisponível no executor e download bloqueado.
+- [ ] Lighthouse Performance, Accessibility e SEO; sem navegador, não medidos.
+- [ ] Validar comportamento completo no navegador com Lenis CDN, teclado, scroll e mobile.
+- [ ] Confirmar WhatsApp/telefone/e-mail, redes, NIF/CIF, razão social, endereço publicável, horários, municípios, serviços e métricas.
+- [ ] Confirmar projetos reais e reviews, ativar as seções condicionais.
+- [ ] Confirmar host, publicar `dist`, verificar status reais, redirecionar host antigo se fosse usado e cadastrar Search Console/Bing.
+- [ ] Consentimento, políticas aplicáveis e eventual formulário com backend real.
+- [ ] Implantação/PR: conexão GitHub retornou `push: false` — requer permissão de escrita ou aplicação local do patch.
