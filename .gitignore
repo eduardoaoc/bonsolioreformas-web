@@ -6,3 +6,5 @@ test-results/
 playwright-report/
 
 /*.patch
+
+/bonsolio-vps-release*.zip

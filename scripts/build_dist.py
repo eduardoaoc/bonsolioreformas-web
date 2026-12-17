@@ -19,7 +19,7 @@ def export_site(output):
         staging=Path(tmp)/'public';staging.mkdir()
         for directory in ('css','js','fonts','img'):
             copytree(ROOT/directory,staging/directory)
-        for name in ('favicon.svg','sitemap.xml','robots.txt','llms.txt','_redirects'):
+        for name in ('favicon.ico','sitemap.xml','robots.txt','llms.txt','_redirects'):
             copy2(ROOT/name,staging/name)
         for page in manager.pages:
             if page['status']=='published':

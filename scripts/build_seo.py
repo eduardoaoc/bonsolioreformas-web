@@ -178,7 +178,7 @@ class SeoManager:
         if directive.startswith('index,'): directive += ', max-image-preview:large, max-snippet:-1, max-video-preview:-1'
         title, description = p['title'], self.description(p)
         lines = [f'<title>{e(title)}</title>', m('description', description), f'<link rel="canonical" href="{e(url)}">',
-                 m('robots', directive), m('theme-color', self.config['theme_color']), '<link rel="icon" href="/favicon.svg" type="image/svg+xml">',
+                 m('robots', directive), m('theme-color', self.config['theme_color']), '<link rel="icon" href="/favicon.ico" sizes="any">', '<link rel="icon" href="/img/optimized/favicon-48.png" type="image/png" sizes="48x48">', '<link rel="icon" href="/img/optimized/favicon-192.png" type="image/png" sizes="192x192">', '<link rel="apple-touch-icon" href="/img/optimized/apple-touch-icon.png" sizes="180x180">',
                  og('type', 'article' if p['type']=='article' else 'website'), og('site_name', self.business['name']),
                  og('locale',self.config['language'].replace('-','_')), og('url',url), og('title',p.get('og_title') or title),
                  og('description',self.description(p,'og_description') if p.get('og_description') or p.get('og_description_with_track_record') else description), m('twitter:card','summary_large_image' if p.get('og_image') else 'summary'),
