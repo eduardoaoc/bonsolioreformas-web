@@ -24,6 +24,13 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "The Nautigal";
+  src: url(../fonts/the-nautigal.woff2) format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
 :root{
   /* cores */
   --bg: #000000;
@@ -749,9 +756,9 @@ html:has(.quote-notice[open]){ overflow: hidden; }
 
 .contato-mark{ margin-top: var(--s-96); padding-bottom: var(--s-24); display: grid; justify-items: center; }
 .wordmark{
-  font-size: calc(min(var(--container), 100vw - 2 * var(--gutter)) / 5);
-  font-weight: 600; letter-spacing: -.022em; line-height: .82;
-  color: var(--cream); user-select: none;
+  font: 400 min(18.6vw, 320px)/1.14 "The Nautigal", cursive;
+  letter-spacing: normal; text-align: center;
+  color: #1b1b1b; user-select: none;
 }
 .copyright{ margin-top: var(--s-24); font-size: var(--t-12); color: var(--muted); }
 
