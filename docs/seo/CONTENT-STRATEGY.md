@@ -1,55 +1,46 @@
-# Content strategy — Home
+# Estratégia de conteúdo — Home, revisão V2
 
-Objetivo: **reformas en Valencia**. Intenção comercial abrangente, em espanhol de Espanha. Páginas específicas e municípios somente quando publicados e aprovados. Nenhuma nova seção foi criada. A ordem real do commit foi preservada, embora divirja da ordem sugerida no Blueprint.
+Idioma: es-ES. Intenção principal: encontrar uma empresa de reformas em Valencia e solicitar orçamento. Palavra-chave primária: reformas en Valencia. Secundárias: reformas integrales, reformas de baños, reformas de cocinas, reformas de locales comerciales. Sem metas de densidade artificial.
 
-## Auditoria das seções (ordem real)
+## Inventário e decisões atuais
 
-| Seção | Classificação | Ação V1 |
-| --- | --- | --- |
-| Header | Existente, otimização SEO | Navegação acessível, CTA e âncoras reais. Sem links para páginas ausentes. |
-| Hero | Existente, otimização SEO | H1 único e exato; kicker e texto local. Mesma arte, monograma, fundo, botões e escala visual principal. Subtítulo integrante do H1 em escala subordinada. |
-| Servicios | Existente, otimização SEO | 4 cards existentes, textos naturais. Sem adicionar serviços/cartões novos. |
-| Por qué Bonsolio | Existente, melhorias | 6 diferenciais editoriais, sem garantias, equipe própria ou estatísticas não comprovadas. |
-| Proceso | Existente, otimização SEO | 4 etapas existentes, compactando os 6 passos do Blueprint sem alterar o layout. |
-| Proyectos | Existente, melhorias | 4 cards sobrepostos preservados; rótulos compatíveis com imagens de inspiração, sem bairro, medida ou prazo fictício. H3 e alt contextual. |
-| Zonas | Existente, melhorias | Valencia confirmada pelo briefing; municípios não confirmados omitidos. Solicita consulta de disponibilidade. |
-| Indicadores | Existente, indisponível para publicação | Template original em `seo/templates/indicators.html`; renderização automática quando houver métricas `verified: true`. Sem dados inventados. |
-| FAQ | Existente, otimização SEO | 6 itens existentes, headings e accordion nativo. Removidas faixas de preço, prazo, garantias e alegações não verificadas. |
-| Contacto/Footer | Formulário após o FAQ | O formulário prepara a mensagem no navegador e abre o WhatsApp configurado em `business.whatsapp`. Sem JavaScript, o link direto continua disponível. O visitante confirma o envio no WhatsApp. |
-| Opiniones | Prévia local após o formulário | Os exemplos aparecem apenas em localhost, loopback ou arquivo local. O export público exclui os exemplos. |
-| Antes y después | Inexistente e recomendada | Aguarda autorização individual e pares de fotos reais. |
-| Nosotros | Inexistente e recomendada | Aguarda autorização individual e história/dados reais. |
-| Blog | Inexistente e opcional (estratégico) | Aguarda autorização individual e artigos originais. |
+| Ordem/elemento | Estado | Função editorial/SEO |
+|---|---|---|
+| Header | Existente, completo | Links internos por âncoras; CTA de orçamento. |
+| Hero | Existente, otimizado | H1 único e proposta comercial concisa; mantém composição e animação atual. |
+| Servicios | Existente, otimizado | Quatro H3 com descrições distintas de cada serviço. Cards ainda usam placeholders visuais; fotografias reais pendentes. |
+| Por qué elegirnos | Existente, otimizado | Seis diferenciais: atenção, qualidade-preço, acabamentos, planejamento, funcionalidade e comunicação. |
+| Proceso | Existente, otimizado | Quatro etapas claras, sem duplicação em Nosotros. |
+| Sobre nosotros | Existente, otimizado | Trajetória, 10+ anos de experiência, mais de 200 clientes atendidos e satisfeitos (dados informados pelo cliente); quatro valores em vez de recontar o processo. |
+| Proyectos | Existente, otimizado | Quatro cards atuais, claramente identificados como referências visuais; não são apresentados como obras entregues. |
+| Zonas | Existente, otimizado | Valencia; mapa orientativo e consulta de disponibilidade nos municípios vizinhos, sem URLs locais vazias. |
+| Preguntas frecuentes | Existente, otimizado | Seis perguntas sobre custo, prazo, zona, documentação, serviços e execução em fases. Sem preços e prazos inventados. |
+| Contacto | Existente, otimizado | Formulário de orçamento direcionado ao WhatsApp +34 642 933 588. A mensagem é preparada no dispositivo e o visitante confirma seu envio. |
+| Opiniones | Existente, precisa de dados reais | Template de prévia local após contato, removido no export público. Não há estrelas falsas publicadas nem AggregateRating. |
+| Footer | Existente, otimizado | Texto institucional curto e canais confirmados. |
+| Indicadores separados | Preparado, não publicado | Não duplicar os indicadores já apresentados em Nosotros. |
+| Antes y después | Inexistente, recomendado | Evidência visual de transformação, depende de pares autênticos. |
+| Blog | Inexistente, estratégico/opcional na Home | Recomenda-se página /blog/ independente quando houver conteúdo original, não criar agora. |
 
-## Seções a desenvolver — não implementadas
+## Próximas fases — não implementadas
 
-| Seção | Objetivo / SEO / conversão | Posição proposta | Composição visual e interação | Prioridade / dependências |
-| --- | --- | --- | --- | --- |
-| **Nosotros** | Confiança, relevância institucional para empresa de reformas en Valencia, apresentação de responsáveis e método; reduz incerteza antes do orçamento. H2 `Tu empresa de reformas en Valencia.`; texto do Blueprint e link de contato real. | Após Proceso ou após galeria, conforme aprovação. | Bloco editorial em fundo contínuo, duas colunas (mobile: uma), retrato real e tipografia Geist atual. Entrada sutil por scroll e redução de movimento. | Alta. Nome/razão social, história, equipe, fotos reais, autorização. |
-| **Antes y después** | Evidência visual de capacidade; reforça intenção de reformas integrais, cocina e baño; demonstra transformação e aumenta confiança. H2 `El cambio está en los detalles.`. | Logo após Proyectos. | Slider comparativo horizontal, labels Antes/Después, descrição específica, teclado e toque, dimensões fixas para CLS; não substituir fotos atuais. | Alta. Pares reais do mesmo ângulo e permissão; evitar manipulação que induza erro. |
-| **Blog** | Cobrir dúvidas informacionais e comerciais, internal linking para serviços publicados, ganho de conteúdo útil e leads. H2 `Ideas para transformar tu hogar.`. | Antes de FAQ (seguindo Blueprint). | 3 cards editoriais, fotografia real, título/descrição breves, link textual para artigos que existem. Entrada discreta; sem carousel obrigatório. | Média. Artigos originais, autor/data, fontes de preços e licenças atualizadas, aprovação editorial. |
-| **Formulário de orçamento** (funcionalidade faltante em Contacto, não uma seção nova) | Conversão e captura de lead qualificado; integra objetivo comercial do SEO. | Dentro de Contacto, mantendo rodapé. | Formulário compacto mobile-first, labels, validação e estados de envio; dados tratados apenas em backend. | Alta. Canais oficiais, política de privacidade, backend seguro e mecanismo antispam; consentimento aplicável. |
+| Elemento | Objetivo, composição, posição | Prioridade e dependências |
+|---|---|---|
+| Antes y después | Reforçar confiança e evidência concreta. Após Proyectos; comparação visual acessível por teclado e toque, com labels e descrição específica. | Alta: fotos reais do mesmo ângulo e autorização. |
+| Projetos reais | Transformar referências atuais em estudos de caso, mantendo cards; links para páginas de projetos apenas quando publicadas. | Alta: imagens autorizadas, município, tipo e escopo real. |
+| Opiniones | Publicar depoimentos autênticos e link à ficha do Google, dentro da seção já criada. | Alta: depoimentos autorizados e URL da ficha. |
+| Blog independente | Cobrir dúvidas de intenção informacional, apoiar páginas de serviço e gerar links internos. Índice editorial próprio; link discreto na navegação/rodapé quando houver artigos publicados. Não alongar a Home agora. | Média: conteúdo original, autores, datas, fontes, aprovação. |
+| Serviços específicos | Uma página útil por serviço confirmado; portfólio relevante, FAQ, orçamento, links para a Home. | Alta após aprovação: escopo, fotos, conteúdo próprio. |
+| Municípios | Páginas locais somente quando existir cobertura efetiva e conteúdo próprio, sem duplicação em massa. | Média: municípios confirmados e evidências locais. |
 
-### Pendências em elementos já existentes
+## Dados pendentes
 
-- Indicadores: confirmar valores e significado, não usar percentagem genérica.
-- Projetos: enviar fotografias e fatos (tipo, município, escopo), identificar fotos ilustrativas. Criar URLs próprias apenas na fase seguinte.
-- Para ativar o link do Google, preencha `business.google_business_url` em `seo/site.json` com a URL pública confirmada da ficha. Sem URL, o ícone é apenas ilustrativo na prévia.
-- Para publicar depoimentos autorizados, preencha `business.reviews` com `author`, `quote`, `source` (HTTPS) e `verified: true`. Os campos `service`, `location` e `rating` (inteiro de 1 a 5) são opcionais. A média considera apenas as opiniões exibidas e aparece quando todas têm nota. Não há sincronização com o Google.
-- Execute `python scripts/build_seo.py` e exporte com `python scripts/build_dist.py dist` em uma pasta nova. Sem depoimentos verificados, a página exportada mostra apenas o link, se configurado.
-- Zonas: confirmar lista efetiva de municípios. Nenhuma página local foi criada.
-- Servicios: Blueprint também propõe cartões Reforma de viviendas e Pintura y acabados. Não estavam no grid de 4 cartões e não foram adicionados; confirmar serviços antes da inclusão.
-- Contacto: telefone/WhatsApp oficial, e-mail, redes, dados legais e avisos de privacidade. Sem esses dados, **não publicar a página como pronta para captação de leads**.
+- Razão social/NIF, canais de chamadas e e-mail, endereço publicável se houver, redes, horário e ficha Google Business.
+- Municípios atendidos além de Valencia; o mapa é ilustrativo. A animação atual alterna nomes de municípios no H1 após o carregamento; foi preservada por pedido de integridade visual. Recomenda-se confirmar a lista de cobertura e avaliar separadamente um H1 estável também em runtime.
+- Fotos reais de serviços, obras e equipe; fontes dos depoimentos. Não inferir média de estrelas dos mais de 200 clientes.
+- Informação legal e política de privacidade definitiva, consentimento/CMP, configuração GA4/GTM e tokens de verificação.
+- Histórico detalhado (fundação, responsáveis, especialidades): não inventar.
 
-## Mapeamento de copy e heading
+## Conteúdo gerado
 
-- H1: `Reformas en Valencia. Transformamos tus espacios.`
-- Serviços: `Soluciones de reforma para cada espacio.`
-- Projetos: `Espacios que hablan por sí solos.`
-- Por qué: `Más que una reforma. Una nueva forma de vivir tu espacio.`
-- Proceso: `Así comienza tu próxima reforma.`
-- Zonas: `Reformas en Valencia y alrededores`.
-- FAQ: `Preguntas frecuentes sobre reformas en Valencia`.
-- Contato: `Tu próxima reforma empieza aquí.`
-
-Não há meta keywords, stuffing, ou texto oculto para ranqueamento. O conteúdo é renderizado no HTML inicial.
+A experiência e o número de clientes vêm de `business.track_record`, assim como as descrições de metadata com prova social. Ausência do registro confirmado remove essas alegações na geração. Reviews e perfil do Google são configurados em `business.reviews` e `business.google_business_url`. O export remove a prévia local. Atualize `content_updated_at` só quando o conteúdo publicado mudar e rode `python scripts/build_seo.py`.

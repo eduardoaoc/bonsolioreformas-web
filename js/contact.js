@@ -25,12 +25,16 @@
   // Localise validation before showing native browser feedback.
   form.noValidate = true;
   form.addEventListener('input', event => event.target.setCustomValidity(''));
+  form.addEventListener('input', () => window.BonsolioAnalytics?.emit('form_start'), { once: true });
   form.addEventListener('submit', event => {
     event.preventDefault();
     for (const field of form.querySelectorAll('[name]')) validate(field);
     const privacy = form.querySelector('#quote-privacy');
     privacy.setCustomValidity(privacy.checked ? '' : 'Confirma que has leído el aviso de privacidad.');
-    if (!form.reportValidity()) return;
+    if (!form.reportValidity()) {
+      window.BonsolioAnalytics?.emit('form_error');
+      return;
+    }
 
     const data = new FormData(form);
     const value = name => data.get(name).trim();

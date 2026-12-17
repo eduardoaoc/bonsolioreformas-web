@@ -12,6 +12,9 @@ WIDTHS=[320,375,390,414,768,1024,1440,1920]
 def check_quote(page, optional):
     # Intercept the redirect locally. Never contact WhatsApp during tests.
     page.route('https://wa.me/**', lambda route: route.fulfill(status=200,body='OK',content_type='text/html'))
+    events=[]
+    page.expose_function('recordConversionForTest',lambda name: events.append(name))
+    page.evaluate('window.BonsolioAnalytics = { emit: name => window.recordConversionForTest(name) }')
     form=page.locator('.quote-form')
     submit=form.locator('button[type="submit"]')
     submit.click()
@@ -31,6 +34,7 @@ def check_quote(page, optional):
     assert url.path=='/34642933588'
     message=parse_qs(url.query)['text'][0]
     assert 'Baño' in message and all(value in message for value in values.values())
+    assert events.count('form_start')==1 and 'form_error' in events and 'whatsapp_click' in events,events
     if not optional:
         assert 'Correo electrónico' not in message and 'Detalles del proyecto' not in message
 
@@ -54,6 +58,8 @@ def run(url,out,baseline=False):
                 assert actual['scroll']<=width+1 and actual['body']<=width+1,(width,actual)
                 assert not actual['overflow'],(width,actual['overflow'])
                 assert actual['cards']==4
+                assert page.locator('#sobre-nosotros [data-count]').inner_text()=='10+'
+                assert 'más de 200 clientes atendidos y satisfechos' in page.locator('#sobre-nosotros').inner_text()
                 assert not errors,errors
                 reviews=page.locator('#opiniones')
                 if reviews.count():
@@ -75,6 +81,8 @@ def run(url,out,baseline=False):
         page=browser.new_page(java_script_enabled=False,viewport={'width':390,'height':812},reduced_motion='reduce');page.goto(url)
         assert page.locator('h1').is_visible();assert page.locator('#servicios').is_visible();assert page.locator('link[rel=canonical]').count()==1
         if not baseline:
+            assert page.locator('#sobre-nosotros [data-count]').inner_text()=='10+'
+            assert 'más de 200 clientes atendidos y satisfechos' in page.locator('#sobre-nosotros').inner_text()
             assert page.locator('[data-contact-fallback]').is_visible()
             assert page.locator('.quote-form').is_hidden()
         page.close()

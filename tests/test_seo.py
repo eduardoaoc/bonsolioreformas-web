@@ -46,7 +46,7 @@ class SeoTests(unittest.TestCase):
         self.assertEqual(self.doc.xpath('//title/text()'),[self.home['title']])
         for key in ('description','robots','twitter:card','twitter:image','twitter:title','twitter:description'):
             self.assertEqual(len(self.doc.xpath(f'//meta[@name="{key}"]')),1,key)
-        self.assertEqual(self.doc.xpath('//meta[@name="description"]/@content'),[self.home['description']])
+        self.assertEqual(self.doc.xpath('//meta[@name="description"]/@content'),[self.manager.description(self.home)])
         self.assertEqual(self.doc.xpath('//link[@rel="canonical"]/@href'),['https://bonsolioreformas.com/'])
         self.assertEqual(self.doc.xpath('//meta[@property="og:url"]/@content'),['https://bonsolioreformas.com/'])
         self.assertTrue(self.doc.xpath('//meta[@name="robots"]/@content')[0].startswith('index, follow'))
@@ -62,12 +62,44 @@ class SeoTests(unittest.TestCase):
                 if isinstance(value,dict) and '@id' in value: self.assertIn(value['@id'],ids)
         business=next(x for x in graph if x['@type']=='GeneralContractor')
         for key in ('telephone','email','address','aggregateRating','review','foundingDate','priceRange'): self.assertNotIn(key,business)
+        self.assertEqual(business['contactPoint']['url'],'https://wa.me/34642933588')
+        self.assertEqual(business['contactPoint']['availableLanguage'],'es-ES')
+
 
     def test_no_fictional_claims(self):
         source=(ROOT/'index.html').read_text()
-        for value in ('34900000000','info@bonsolioreformas.es','+200 clientes','Más de 10 años','Piso en Ruzafa','500 y 900','Añade aquí una opinión','AggregateRating','www.bonsolioreformas.es'):
+        for value in ('34900000000','info@bonsolioreformas.es','+200 clientes','Piso en Ruzafa','500 y 900','Añade aquí una opinión','AggregateRating','www.bonsolioreformas.es'):
             self.assertNotIn(value,source)
         self.assertFalse(self.doc.xpath('//section[@id="opiniones" or @id="experiencia"][not(ancestor::template)]'))
+
+    def test_client_confirmed_track_record_and_no_duplicate_process(self):
+        about=self.doc.xpath('//main/section[@id="sobre-nosotros"]')[0]
+        self.assertEqual(about.xpath('.//strong[@data-count]/text()'),['10+'])
+        self.assertIn('más de 200 clientes atendidos y satisfechos',about.text_content())
+        self.assertEqual(about.xpath('.//ol/@aria-label'),['Los valores de Bonsolio Reformas'])
+        self.assertNotIn('cuatro fases',about.text_content())
+        self.assertIn('Más de 10 años',self.manager.description(self.home))
+        self.assertIn('más de 200 clientes',self.manager.description(self.home))
+        cfg=deepcopy(self.manager.config);cfg['business']['track_record']=None
+        manager=SeoManager(ROOT,cfg)
+        doc=html.fromstring(manager.render_html(cfg['pages'][0]))
+        self.assertFalse(doc.xpath('//section[@id="sobre-nosotros"]//strong[@data-count]'))
+        self.assertNotIn('200 clientes',doc.text_content())
+        self.assertNotIn('10 años',manager.head(cfg['pages'][0]))
+        cfg=deepcopy(self.manager.config);cfg['business']['track_record']['verified']=False
+        with self.assertRaisesRegex(ValueError,'confirmation'): SeoManager(ROOT,cfg)
+
+    def test_responsive_images_all_sections(self):
+        images=self.doc.xpath('//main//img[not(ancestor::template)]')
+        self.assertEqual(len(images),8)
+        for img in images:
+            pictures=img.xpath('ancestor::picture[1]')
+            self.assertEqual(len(pictures),1)
+            self.assertEqual(set(pictures[0].xpath('.//source/@type')),{'image/avif','image/webp'})
+            self.assertTrue(all(source.get('sizes') for source in pictures[0].xpath('.//source')))
+            if img.get('class') != 'hero-team': self.assertEqual(img.get('loading'),'lazy')
+            with Image.open(ROOT/img.get('src')) as actual:
+                self.assertEqual(actual.size,(int(img.get('width')),int(img.get('height'))))
 
     def test_review_preview_is_inert_and_after_contact(self):
         preview = self.doc.xpath('//section[@id="contacto"]/following-sibling::*[1][self::template and @id="reviews-preview"]')

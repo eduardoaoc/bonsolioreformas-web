@@ -111,6 +111,12 @@ class SeoManager:
             require(secure_url(item['url']) and item.get('label'), 'Invalid social profile')
         for spec in self.business.get('metrics', []):
             require(spec.get('verified') is True and re.fullmatch(r'[+]?\d+%?', spec.get('value','')) and spec.get('label'), 'Metrics require explicit confirmation and a numeric value')
+        record = self.business.get('track_record')
+        if record is not None:
+            require(isinstance(record, dict) and record.get('verified') is True and record.get('source') == 'client-provided',
+                    'Track record requires explicit client confirmation')
+            for key in ('experience_years_lower_bound', 'satisfied_clients_lower_bound'):
+                require(type(record.get(key)) is int and record[key] > 0, f'Invalid track record: {key}')
         profile = self.business.get('google_business_url')
         require(profile is None or secure_url(profile), 'Invalid Google Business URL')
         for review in self.business.get('reviews', []):
@@ -128,6 +134,14 @@ class SeoManager:
                 and self.local_file(p['file']).is_file()
                 and not any(r['source'] == p['path'] for r in self.redirects))
 
+    def description(self, p, field='description'):
+        record = self.business.get('track_record')
+        variant = p.get(field + '_with_track_record')
+        if record and variant:
+            return Template(variant).substitute(experience=record['experience_years_lower_bound'],
+                                                 clients=record['satisfied_clients_lower_bound'])
+        return p.get(field) or (p['description'] if field != 'description' else '')
+
     def graph(self, p):
         home = self.origin + '/'
         business = {'@type':'GeneralContractor','@id':home+'#business','name':self.business['name'],'url':home,
@@ -135,6 +149,10 @@ class SeoManager:
         areas = self.business.get('service_areas', [])
         if len(areas) > 1:
             business['areaServed'] = [{'@type':'City','name':name} for name in areas]
+        if self.business.get('whatsapp'):
+            business['contactPoint'] = {'@type':'ContactPoint', 'contactType':'customer service',
+                                        'url':'https://wa.me/'+self.business['whatsapp'][1:],
+                                        'availableLanguage':self.config['language']}
         if self.business.get('telephone'): business['telephone'] = self.business['telephone']
         if self.business.get('email'): business['email'] = self.business['email']
         if self.business.get('address'): business['address'] = {'@type':'PostalAddress', **self.business['address']}
@@ -142,7 +160,7 @@ class SeoManager:
         website = {'@type':'WebSite','@id':home+'#website','url':home,'name':self.business['name'],
                    'inLanguage':self.config['language'],'publisher':{'@id':business['@id']}}
         url = self.canonical(p)
-        webpage = {'@type':'WebPage','@id':url+'#webpage','url':url,'name':p['title'],'description':p['description'],
+        webpage = {'@type':'WebPage','@id':url+'#webpage','url':url,'name':p['title'],'description':self.description(p),
                    'inLanguage':self.config['language'],'isPartOf':{'@id':website['@id']},'about':{'@id':business['@id']}}
         if p['type'] == 'home': webpage['mainEntity'] = {'@id':business['@id']}
         # Additional structured entities can be attached per published page after verification.
@@ -158,12 +176,12 @@ class SeoManager:
         url = self.canonical(p)
         directive = ('index' if p['index'] and p['status']=='published' else 'noindex') + ', ' + ('follow' if p['follow'] else 'nofollow')
         if directive.startswith('index,'): directive += ', max-image-preview:large, max-snippet:-1, max-video-preview:-1'
-        title, description = p['title'], p['description']
+        title, description = p['title'], self.description(p)
         lines = [f'<title>{e(title)}</title>', m('description', description), f'<link rel="canonical" href="{e(url)}">',
                  m('robots', directive), m('theme-color', self.config['theme_color']), '<link rel="icon" href="/favicon.svg" type="image/svg+xml">',
                  og('type', 'article' if p['type']=='article' else 'website'), og('site_name', self.business['name']),
                  og('locale',self.config['language'].replace('-','_')), og('url',url), og('title',p.get('og_title') or title),
-                 og('description',p.get('og_description') or description), m('twitter:card','summary_large_image' if p.get('og_image') else 'summary'),
+                 og('description',self.description(p,'og_description') if p.get('og_description') or p.get('og_description_with_track_record') else description), m('twitter:card','summary_large_image' if p.get('og_image') else 'summary'),
                  m('twitter:title',p.get('og_title') or title),m('twitter:description',p.get('twitter_description') or description)]
         if p.get('og_image'):
             image = self.origin + '/' + p['og_image']
@@ -185,7 +203,14 @@ class SeoManager:
             srcset = ', '.join(f'{path} {width}w' for width,path in zip(info['widths'],paths))
             lines.append(f'  <source type="image/{extension}" srcset="{e(srcset)}" sizes="{e(info["sizes"])}">')
         attrs = 'class="hero-team" fetchpriority="high" loading="eager"' if info.get('hero') else 'loading="lazy" decoding="async"'
-        lines.append(f'  <img src="img/{e(filename)}" width="{info["width"]}" height="{info["height"]}" alt="{e(info["alt"])}" {attrs}>')
+        fallback_width = info.get('fallback_width')
+        if fallback_width is not None:
+            require(fallback_width in info['widths'], f'Unknown fallback width: {filename}')
+            fallback = f'img/optimized/{stem}-{fallback_width}.webp'
+            height = round(info['height'] * fallback_width / info['width'])
+        else:
+            fallback, fallback_width, height = 'img/'+filename, info['width'], info['height']
+        lines.append(f'  <img src="{e(fallback)}" width="{fallback_width}" height="{height}" alt="{e(info["alt"])}" {attrs}>')
         return '\n'.join(lines + ['</picture>'])
 
     def contact_links(self):
@@ -206,6 +231,21 @@ class SeoManager:
         if b.get('telephone'): return prefix+f'\n<a href="tel:{e(b["telephone"])}" class="btn btn--primary" data-analytics="phone_click">Llamar</a>'
         if b.get('email'): return prefix+f'\n<a href="mailto:{e(b["email"])}" class="btn btn--primary" data-analytics="email_click">Solicitar presupuesto</a>'
         return '<p class="t-body">Próximamente podrás contactar con nosotros.</p>'
+
+    def about(self):
+        record = self.business.get('track_record')
+        if not record:
+            return ('<!-- Experience awaiting client confirmation. -->',
+                    '<p class="t-body">En Bonsolio Reformas, entendemos una buena reforma como una combinación de oficio, trato humano y equilibrio entre calidad y presupuesto.</p>')
+        years = record['experience_years_lower_bound']
+        clients = record['satisfied_clients_lower_bound']
+        badge = (f'<div class="about-number" data-reveal="stats">\n'
+                 f'  <strong data-count>{years}+</strong>\n'
+                 '  <span>años de experiencia en reformas</span>\n</div>')
+        copy = (f'<p class="t-body">En Bonsolio Reformas, nuestra historia se ha construido obra a obra, '
+                f'con más de {clients} clientes atendidos y satisfechos. Hemos aprendido que una buena reforma '
+                'nace del oficio, el trato humano y el equilibrio entre calidad y presupuesto.</p>')
+        return badge, copy
 
     def zones(self):
         areas=self.business.get('service_areas',[])
@@ -279,6 +319,9 @@ class SeoManager:
         if p['type']=='home':
             for filename,info in self.config.get('media',{}).items():
                 source=marker(source,'IMAGE '+filename,self.picture(filename,info))
+            experience, about_copy = self.about()
+            source = marker(source, 'ABOUT-EXPERIENCE', experience)
+            source = marker(source, 'ABOUT-COPY', about_copy)
             indicators,reviews=self.conditional_sections(local_preview)
             for name,value in [('ZONES',self.zones()),('INDICATORS',indicators),('REVIEWS',reviews),('CONTACT-CTA',self.contact_cta()),('CONTACT-LINKS',self.contact_links())]: source=marker(source,name,value)
         return source

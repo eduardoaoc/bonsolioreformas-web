@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """Generate responsive WebP / AVIF assets without altering originals."""
+import argparse
+from shutil import copy2
 from pathlib import Path
 from PIL import Image, ImageOps, ImageDraw, ImageFont
 
@@ -15,9 +17,17 @@ SOURCES = {
     'galeria-piso.jpg': (480, 960, 1800),
     'hero-obra.jpg': (480, 960, 1800),
     'servico-pintura.jpg': (480, 960, 1800),
+    'sobre-bonsolio.webp': (560, 1122),
+    'mapa-valencia.webp': (480, 840, 1448),
 }
 
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--only', nargs='+', choices=SOURCES, help='Generate only the listed originals; leave the social image unchanged.')
+args = parser.parse_args()
+
 for filename, widths in SOURCES.items():
+    if args.only and filename not in args.only:
+        continue
     source = IMAGE_DIR / filename
     with Image.open(source) as raw:
         image = ImageOps.exif_transpose(raw)
@@ -28,7 +38,16 @@ for filename, widths in SOURCES.items():
             resized = image.resize((width, height), Image.Resampling.LANCZOS)
             for fmt, quality in [('webp', 84), ('avif', 75)]:
                 out = OPT / f'{source.stem}-{width}.{fmt}'
-                resized.save(out, quality=quality, **({'method': 6} if fmt == 'webp' else {'speed': 6}))
+                if filename == 'sobre-bonsolio.webp' and fmt == 'avif':
+                    quality = 67  # Smaller than the existing WebP derivative at comparable display sizes.
+                if fmt == 'webp' and source.suffix == '.webp' and width == image.width:
+                    copy2(source, out)  # No second lossy encode at original resolution.
+                else:
+                    resized.save(out, quality=quality, **({'method': 6} if fmt == 'webp' else {'speed': 6}))
+
+if args.only:
+    print('Generated selected image variants: ' + ', '.join(args.only))
+    raise SystemExit(0)
 
 # Social share image is derivative of the existing Hero artwork, not a project claim.
 # Retain the existing brand colors and original photography.

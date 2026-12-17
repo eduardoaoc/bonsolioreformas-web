@@ -1,21 +1,23 @@
-# Checklist — Foundation V1
+# Checklist — Foundation V1 / revisão V2 (17/12/2026)
 
-- [x] Auditoria do commit atual e preservação de stack.
-- [x] SEO somente nas seções existentes; respectivas ordens e cards mantidos.
-- [x] Title, description, canonical HTTPS .com, lang es-ES, robots, OG e Twitter com imagem existente.
-- [x] H1 único com texto integral; H2/H3 semânticos; navegação por âncoras existentes.
-- [x] JSON-LD `@graph` GeneralContractor, WebSite, WebPage sem dados falsos.
-- [x] Sitemap, robots e llms.txt gerados; filtros para drafts/noindex/duplicatas.
-- [x] Registro e gerador de redirects 301; teste HTTP no preview.
-- [x] Export estático com somente páginas publicadas e 404 real no preview.
-- [x] AVIF/WebP, `srcset`, `sizes`, dimensões, alt, hero prioritário, originais preservados.
-- [x] Analytics configurável e inativo até consentimento + ID aprovado. Google/Bing tokens suportados.
-- [x] Testes automatizados estáticos, validação de dados e status HTTP.
-- [ ] Captura e comparação visual nas 8 larguras; Chromium indisponível no executor e download bloqueado.
-- [ ] Lighthouse Performance, Accessibility e SEO; sem navegador, não medidos.
-- [ ] Validar comportamento completo no navegador com Lenis CDN, teclado, scroll e mobile.
-- [ ] Confirmar WhatsApp/telefone/e-mail, redes, NIF/CIF, razão social, endereço publicável, horários, municípios, serviços e métricas.
-- [ ] Confirmar projetos reais e reviews, ativar as seções condicionais.
-- [ ] Confirmar host, publicar `dist`, verificar status reais, redirecionar host antigo se fosse usado e cadastrar Search Console/Bing.
-- [ ] Consentimento, políticas aplicáveis e eventual formulário com backend real.
-- [ ] Implantação/PR: conexão GitHub retornou `push: false` — requer permissão de escrita ou aplicação local do patch.
+- [x] Auditoria da branch atual e preservação do HTML/CSS/JS estático.
+- [x] Textos em espanhol castelhano, somente nas seções existentes, sem reorganizar componentes.
+- [x] Nosotros: histórico e experiência confirmados pelo cliente; processo não duplicado.
+- [x] Title, description, canonical HTTPS .com, lang es-ES, robots, OG e Twitter.
+- [x] H1 único no HTML inicial; H2/H3 semânticos, navegação e CTAs rastreáveis.
+- [x] JSON-LD @graph, três entidades principais, ContactPoint WhatsApp; sem ratings inventados.
+- [x] Sitemap, robots e llms.txt; filtros para drafts/noindex/duplicatas.
+- [x] Redirects 301 e 404 testados no preview HTTP.
+- [x] Oito imagens com AVIF/WebP, srcset, sizes e dimensões; hero prioritário.
+- [x] Analytics preparado, inativo sem consentimento e ID; form_start/form_error/whatsapp_click sem dados pessoais; Google/Bing tokens.
+- [x] Formulário existente mantém validação e fallback sem JS; sem falsa confirmação de lead.
+- [x] Testes de geração, HTML/metadata, schema, links/assets, media, status HTTP e preview de opiniões.
+- [ ] Captura e comparação visual nas oito larguras, validação de foco, scroll, menu, formulário e ausência de overflow; Chromium indisponível neste executor.
+- [ ] Lighthouse Performance, Accessibility e SEO; CWV LCP/INP/CLS ainda não medidos.
+- [ ] Validar H1 em runtime e municípios da animação/mapa com a cobertura real; manter animação até aprovação de mudança.
+- [ ] Confirmar identidade legal, endereço publicável, telefone de chamadas, e-mail, redes e Google Business.
+- [ ] Publicar projetos e depoimentos reais após autorização; não publicar exemplo local.
+- [ ] Completar CMP/política de privacidade, configurar GA4/GTM e verificações Google/Bing.
+- [ ] Confirmar host, publicar apenas dist e verificar status reais, redirecionamentos de www/http, compressão/cache e indexação.
+- [ ] Aplicar patch e publicar nova revisão: conector GitHub só leitura.
+- [ ] Backend/CMS, persistência de leads e antispam servidor: fase futura; não há stack backend neste repo.
