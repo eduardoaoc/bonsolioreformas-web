@@ -9,6 +9,28 @@ from playwright.sync_api import sync_playwright
 
 WIDTHS=[320,375,390,414,768,1024,1440,1920]
 
+def check_cookie_notice(page):
+    notice=page.locator('#cookie-notice')
+    manage=page.locator('footer .cookie-manage')
+    assert notice.is_visible()
+    if notice.locator('.cookie-expand').is_visible():
+        notice.locator('.cookie-expand').click()
+    notice.locator('[data-cookie-dismiss]').click()
+    assert notice.is_hidden()
+    assert not any(c['name']=='bonsolio_aviso' for c in page.context.cookies())
+    page.reload()
+    assert notice.is_hidden()
+    page.evaluate("sessionStorage.setItem('bonsolio_aviso_mostrado', Date.now() - 48 * 3600000)")
+    page.reload()
+    assert notice.is_visible()
+    page.keyboard.press('Escape')
+    assert notice.is_hidden()
+    manage.click()
+    assert notice.is_visible()
+    notice.locator('.cookie-close').click()
+    assert notice.is_hidden()
+    page.evaluate('window.scrollTo(0,0)')
+
 def check_quote(page, optional):
     # Intercept the redirect locally. Never contact WhatsApp during tests.
     page.route('https://wa.me/**', lambda route: route.fulfill(status=200,body='OK',content_type='text/html'))
@@ -71,6 +93,8 @@ def run(url,out,baseline=False):
                             assert second['y']>=first['y']+first['height']
                         else:
                             assert first['y']==second['y']==third['y']
+            if not baseline and width in (320,1440):
+                check_cookie_notice(page)
             if width<900:
                 burger=page.locator('[data-burger]');burger.click();assert burger.get_attribute('aria-expanded')=='true';page.keyboard.press('Escape');assert burger.get_attribute('aria-expanded')=='false'
             faq=page.locator('.faq-item').first;faq.locator('summary').click();assert faq.get_attribute('open') is not None

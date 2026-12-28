@@ -181,7 +181,7 @@
   if (dialog?.showModal) enableDetails();
 
   // Feedback curto, sem loop permanente.
-  const buttons = 'button, .btn, .pcard-link, .hero-scroll, .faq-q, [data-cta]';
+  const buttons = 'button:not(.cookie-notice button, .cookie-manage), .btn, .pcard-link, .hero-scroll, .faq-q, [data-cta]';
   function pulse(button) {
     if (reduced.matches) return;
     const target = button.matches('.expand') ? button.querySelector('svg') : button;

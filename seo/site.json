@@ -10,8 +10,9 @@
     "service_areas": [
       "Valencia"
     ],
-    "legal_name": null,
-    "tax_id": null,
+    "legal_name": "Fernando Bonsolio Barbosa",
+    "tax_id": "Z0666316B",
+    "legal_locality": "Burjassot, Valencia, España",
     "address": null,
     "telephone": null,
     "whatsapp": "+34642933588",
@@ -33,7 +34,7 @@
       "file": "index.html",
       "type": "home",
       "status": "published",
-      "content_updated_at": "2026-12-17",
+      "content_updated_at": "2026-12-28",
       "title": "Reformas en Valencia | Bonsolio Reformas",
       "description": "Reformas integrales, baños y cocinas en Valencia. Renovamos viviendas y locales con atención al detalle. Solicita tu presupuesto.",
       "primary_keyword": "reformas en Valencia",
@@ -49,6 +50,30 @@
       "twitter_description": "Reformas integrales, baños, cocinas y locales en Valencia. Cuéntanos tu proyecto y solicita tu presupuesto.",
       "description_with_track_record": "Reformas integrales, baños y cocinas en Valencia. Más de $experience años de experiencia y más de $clients clientes satisfechos. Solicita tu presupuesto.",
       "og_description_with_track_record": "Más de $experience años de experiencia renovando viviendas y locales en Valencia. Descubre nuestros servicios y solicita tu presupuesto."
+    },
+    {
+      "path": "/politica-de-privacidad/",
+      "file": "politica-de-privacidad/index.html",
+      "type": "legal",
+      "status": "published",
+      "content_updated_at": "2026-12-28",
+      "title": "Política de privacidad | Bonsolio Reformas",
+      "label": "Política de privacidad",
+      "description": "Cómo trata Bonsolio Reformas tus datos al navegar por la web o pedir un presupuesto por WhatsApp y cómo puedes ejercer tus derechos.",
+      "index": false,
+      "follow": true
+    },
+    {
+      "path": "/politica-de-cookies/",
+      "file": "politica-de-cookies/index.html",
+      "type": "legal",
+      "status": "published",
+      "content_updated_at": "2026-12-28",
+      "title": "Política de cookies | Bonsolio Reformas",
+      "label": "Política de cookies",
+      "description": "Cómo funciona el aviso de cookies de Bonsolio Reformas, qué servicios externos intervienen y cómo gestionar las cookies desde tu navegador.",
+      "index": false,
+      "follow": true
     }
   ],
   "redirects": [],

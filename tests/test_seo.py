@@ -181,6 +181,7 @@ class SeoTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);(root/'index.html').touch(); (root/'img').mkdir(); (root/'img/og-home.jpg').touch()
             config=deepcopy(self.manager.config)
+            config['pages']=[deepcopy(self.home)]
             for path,status,index,canonical in [('/draft/','draft',True,None),('/noindex/','published',False,None),('/duplicate/','published',True,'https://bonsolioreformas.com/')]:
                 file=root/path.strip('/')/'index.html';file.parent.mkdir();file.touch()
                 p=deepcopy(self.home);p.update(path=path,file=file.relative_to(root).as_posix(),status=status,index=index,canonical=canonical);config['pages'].append(p)
@@ -195,7 +196,7 @@ class SeoTests(unittest.TestCase):
     def test_redirect_validation_and_rename(self):
         cfg=deepcopy(self.manager.config);p=deepcopy(self.home);p.update(path='/first/',file='first/index.html',type='service');cfg['pages'].append(p)
         cfg['redirects'].append({'source':'/old/','destination':'/first/','status':301})
-        changed=rename_config(cfg,'/first/','/second/');self.assertEqual(changed['pages'][1]['path'],'/second/')
+        changed=rename_config(cfg,'/first/','/second/');self.assertEqual(changed['pages'][-1]['path'],'/second/')
         self.assertEqual(changed['redirects'],[{'source':'/old/','destination':'/second/','status':301},{'source':'/first/','destination':'/second/','status':301}])
         for bad in ({'source':'/loop/','destination':'/loop/','status':301},{'source':'/broken/','destination':'/missing/','status':301},{'source':'/temp/','destination':'/','status':302}):
             test=deepcopy(self.manager.config);test['redirects']=[bad]
@@ -214,6 +215,57 @@ class SeoTests(unittest.TestCase):
         cfg=deepcopy(self.manager.config);cfg['analytics'].update(ga4_id='G-TEST',gtm_id='GTM-TEST')
         with self.assertRaises(ValueError): SeoManager(ROOT,cfg)
 
+    def test_privacy_navigation_and_owner(self):
+        path='/politica-de-privacidad/'
+        doc=html.fromstring((ROOT/path.strip('/')/'index.html').read_text(encoding='utf-8'))
+        self.assertEqual(len(doc.xpath('//h1')),1)
+        self.assertEqual(doc.xpath('//link[@rel="canonical"]/@href'),[self.manager.origin+path])
+        self.assertEqual(doc.xpath('//meta[@name="robots"]/@content'),['noindex, follow'])
+        self.assertNotIn(path, self.manager.sitemap())
+        self.assertNotIn(path, self.manager.llms())
+        for page in [self.doc,doc]:
+            self.assertEqual(page.xpath('//footer//nav[@aria-label="Información legal"]//a/@href').count(path),1)
+        self.assertEqual(self.doc.xpath('//*[@id="quote-notice"]//a[@target="_blank"]/@href'),[path])
+        owner=doc.xpath('//dl[@class="legal-owner"]')[0].text_content()
+        for key in ('legal_name','tax_id','legal_locality'):
+            self.assertIn(self.manager.business[key],owner)
+        self.assertNotIn(self.manager.business['tax_id'],self.doc.text_content())
+        self.assertNotIn(self.manager.business['tax_id'],doc.find('head').text_content())
+        for href in doc.xpath('//a/@href'):
+            if href.startswith('/#'): self.assertTrue(self.doc.get_element_by_id(href[2:]) is not None)
+            if href.startswith('#'): self.assertTrue(doc.get_element_by_id(href[1:]) is not None)
+        for asset in doc.xpath('//img/@src|//script/@src|//link[@rel="stylesheet"]/@href'):
+            self.assertTrue((ROOT/asset.lstrip('/')).is_file(),asset)
+
+    def test_cookie_policy_and_shared_controls(self):
+        path='/politica-de-cookies/'
+        privacy='/politica-de-privacidad/'
+        for route in ('/',privacy,path):
+            page=html.fromstring((ROOT/route.strip('/')/'index.html').read_text(encoding='utf-8'))
+            legal=page.xpath('//footer//nav[@aria-label="Información legal"]')[0]
+            self.assertCountEqual(legal.xpath('.//a/@href'),[privacy,path])
+            self.assertEqual(legal.xpath('.//a[@aria-current="page"]/@href'),[] if route=='/' else [route])
+            self.assertEqual(legal.xpath('.//button/@aria-controls'),['cookie-notice'])
+            self.assertEqual(page.xpath('//*[@id="cookie-notice" and @hidden]//a/@href'),[path])
+            self.assertEqual(len(page.xpath('//script[contains(@src,"js/cookies.js")]')),1)
+            if route!=path: continue
+            self.assertEqual(page.xpath('//link[@rel="canonical"]/@href'),[self.manager.origin+path])
+            self.assertEqual(page.xpath('//meta[@name="robots"]/@content'),['noindex, follow'])
+            self.assertIn('48 horas',page.xpath('//article//dl')[0].text_content())
+            self.assertNotIn('180 días',page.text_content())
+            for href in page.xpath('//a[starts-with(@href,"#")]/@href'):
+                self.assertIsNotNone(page.get_element_by_id(href[1:]))
+
+    def test_shared_navigation(self):
+        for route in ('/','/politica-de-privacidad/','/politica-de-cookies/'):
+            page=html.fromstring((ROOT/route.strip('/')/'index.html').read_text(encoding='utf-8'))
+            prefix='' if route=='/' else '/'
+            self.assertEqual(page.xpath('//*[@data-burger]/@aria-controls'),['nav-menu'])
+            self.assertEqual(page.xpath('//script[contains(@src,"js/navigation.js")]/@src'),[prefix+'js/navigation.js'])
+            for block in ('//*[@data-nav]', '//*[@data-menu]'):
+                links=block+'//a/@href'
+                self.assertEqual(page.xpath(links),[prefix+href for href in self.doc.xpath(links)])
+
     def test_http_export_and_real_status(self):
         with tempfile.TemporaryDirectory() as tmp:
             out=Path(tmp)/'dist';export_site(out)
@@ -228,7 +280,7 @@ class SeoTests(unittest.TestCase):
             worker=threading.Thread(target=server.serve_forever,daemon=True);worker.start()
             base='http://127.0.0.1:'+str(server.server_port);opener=build_opener(NoRedirect())
             try:
-                for path in ('/','/sitemap.xml','/robots.txt','/llms.txt','/img/og-home.jpg'):
+                for path in ('/','/politica-de-privacidad/','/politica-de-cookies/','/js/navigation.js','/js/cookies.js','/sitemap.xml','/robots.txt','/llms.txt','/img/og-home.jpg'):
                     with opener.open(base+path) as response:
                         self.assertEqual(response.status,200);response.read()
                 with self.assertRaises(HTTPError) as err:opener.open(base+'/missing/')

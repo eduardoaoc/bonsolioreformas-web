@@ -94,6 +94,7 @@
 </head>
 <body>
   <a class="skip" href="#top">Saltar al contenido</a>
+  <!-- SEO:NAV START -->
   <div class="pblur-top" aria-hidden="true"></div>
 
   <header class="nav" data-nav>
@@ -127,6 +128,8 @@
       <a href="#preguntas-frecuentes" style="--i:5">Preguntas frecuentes</a>
     </nav>
   </div>
+  <script defer src="js/navigation.js"></script>
+  <!-- SEO:NAV END -->
 
   <main id="top" tabindex="-1">
 
@@ -630,9 +633,9 @@
           </form>
           <dialog class="quote-notice" id="quote-notice" aria-labelledby="quote-notice-title" data-lenis-prevent>
             <h3 id="quote-notice-title" class="t-card">Aviso de privacidad</h3>
-            <p>Este formulario prepara el mensaje en tu dispositivo. La web no guarda tus respuestas.</p>
-            <p>Al pulsar «Completar en WhatsApp», los datos se incluyen en el enlace que se abre en WhatsApp. Si envías el mensaje, Bonsolio Reformas utilizará la información para atender tu solicitud de presupuesto.</p>
-            <p>Evita incluir datos sensibles. Puedes consultar la <a href="https://www.whatsapp.com/legal/privacy-policy-eea" target="_blank" rel="noopener noreferrer">política de privacidad de WhatsApp</a>.</p>
+            <p>Fernando Bonsolio Barbosa, titular de Bonsolio Reformas, usa tus datos para preparar el presupuesto que solicitas y responderte como paso previo a una posible contratación.</p>
+            <p>Al pulsar «Completar en WhatsApp», se abre un enlace que comparte los campos rellenados con WhatsApp, incluso antes de enviar el mensaje. El servicio puede tratar datos fuera del Espacio Económico Europeo. Bonsolio solo recibe el mensaje si lo envías.</p>
+            <p>Puedes solicitar acceso, rectificación o supresión, entre otros derechos. Consulta la <a href="/politica-de-privacidad/" target="_blank" rel="noopener">política de privacidad de Bonsolio Reformas<span class="visually-hidden"> (se abre en otra pestaña)</span></a>.</p>
             <button type="button" class="btn btn--primary">Cerrar</button>
           </dialog>
           <!-- SEO:CONTACT-CTA END -->
@@ -736,6 +739,7 @@
     <!-- SEO:REVIEWS END -->
   </main>
 
+  <!-- SEO:FOOTER START -->
   <footer class="contato">
     <div class="container">
       <div class="contato-cols">
@@ -747,21 +751,31 @@
           <p class="col-title">Navegación</p>
           <ul>
             <li><a href="#servicios">Servicios</a></li>
-            <li><a href="#zonas">Zonas</a></li>
-            <li><a href="#proyectos">Proyectos</a></li>
+            <li><a href="#por-que-elegirnos">Por qué elegirnos</a></li>
+            <li><a href="#proceso">Nuestro proceso</a></li>
             <li><a href="#sobre-nosotros">Sobre nosotros</a></li>
+            <li><a href="#proyectos">Proyectos</a></li>
+            <li><a href="#zonas">Zonas</a></li>
             <li><a href="#preguntas-frecuentes">Preguntas frecuentes</a></li>
             <li><a href="#contacto">Solicitar presupuesto</a></li>
           </ul>
         </nav>
-        <!-- SEO:CONTACT-LINKS START -->
-        <nav class="col" aria-label="Contacto">
-          <p class="col-title">Contacto</p>
-          <ul>
-            <li><a href="https://wa.me/34642933588" target="_blank" rel="noopener" data-analytics="whatsapp_click">WhatsApp</a></li>
-          </ul>
-        </nav>
-        <!-- SEO:CONTACT-LINKS END -->
+        <div class="col footer-info">
+          <nav aria-label="Contacto">
+            <p class="col-title">Contacto</p>
+            <ul>
+              <li><a href="https://wa.me/34642933588" target="_blank" rel="noopener" data-analytics="whatsapp_click">WhatsApp</a></li>
+            </ul>
+          </nav>
+          <nav aria-label="Información legal">
+            <p class="col-title">Información legal</p>
+            <ul>
+              <li><a href="/politica-de-privacidad/">Política de privacidad</a></li>
+              <li><a href="/politica-de-cookies/">Política de cookies</a></li>
+              <li hidden><button type="button" class="cookie-manage" aria-controls="cookie-notice" aria-expanded="false">Aviso de cookies</button></li>
+            </ul>
+          </nav>
+        </div>
       </div>
     </div>
 
@@ -770,6 +784,27 @@
       <p class="copyright">© 2026 Bonsolio Reformas — Reformas en Valencia</p>
     </div>
   </footer>
+
+  <aside id="cookie-notice" class="cookie-notice" aria-labelledby="cookie-title" aria-describedby="cookie-text" data-lenis-prevent hidden>
+    <div class="cookie-heading">
+      <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21.8 12.5A10 10 0 1 1 11.5 2a4.9 4.9 0 0 0 5.2 5.3 4.9 4.9 0 0 0 5.1 5.2Z"/>
+        <path d="M7.5 10h.1m3.9 6h.1m4.4-3h.1M16 3h.1M21 7h.1" stroke-width="2.4"/>
+      </svg>
+      <h2 id="cookie-title">Cookies</h2>
+      <button type="button" class="cookie-expand">Ver aviso</button>
+      <button type="button" class="cookie-close" aria-label="Cerrar el aviso de cookies">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg>
+      </button>
+    </div>
+    <p id="cookie-text">No usamos cookies de análisis ni de publicidad. Recordamos cuándo viste este aviso para no repetirlo durante 48 horas en esta pestaña.</p>
+    <div class="cookie-actions">
+      <a href="/politica-de-cookies/">Política de cookies</a>
+      <button type="button" data-cookie-dismiss>Entendido</button>
+    </div>
+  </aside>
+  <script defer src="js/cookies.js"></script>
+  <!-- SEO:FOOTER END -->
 
   <dialog class="detail" aria-labelledby="detail-title" data-lenis-prevent>
     <button type="button" class="detail-close" aria-label="Cerrar" autofocus>

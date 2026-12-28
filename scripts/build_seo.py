@@ -220,14 +220,35 @@ class SeoManager:
         if b.get('whatsapp'): links.append(f'<a href="https://wa.me/{e(b["whatsapp"][1:])}" target="_blank" rel="noopener" data-analytics="whatsapp_click">WhatsApp</a>')
         if b.get('email'): links.append(f'<a href="mailto:{e(b["email"])}" data-analytics="email_click">{e(b["email"])}</a>')
         for profile in b.get('social_profiles',[]): links.append(f'<a href="{e(profile["url"])}" target="_blank" rel="noopener">{e(profile["label"])}</a>')
-        return '<nav class="col" aria-label="Contacto">\n  <p class="col-title">Contacto</p>\n  <ul>\n' + '\n'.join('    <li>'+link+'</li>' for link in links) + '\n  </ul>\n</nav>' if links else '<div class="col"><p class="col-title">Contacto</p><p class="t-small">Canales de contacto próximamente.</p></div>'
+        return '<nav aria-label="Contacto">\n  <p class="col-title">Contacto</p>\n  <ul>\n' + '\n'.join('    <li>'+link+'</li>' for link in links) + '\n  </ul>\n</nav>' if links else ''
+
+    def footer(self, page):
+        links = []
+        for item in self.pages:
+            if item['type'] == 'legal' and item['status'] == 'published':
+                current = ' aria-current="page"' if item['path'] == page['path'] else ''
+                links.append(f'<li><a href="{e(item["path"])}"{current}>{e(item["label"])}</a></li>')
+        template = self.local_file('seo/templates/footer.html').read_text(encoding='utf-8')
+        return Template(template).substitute(
+            HOME='' if page['type'] == 'home' else '/',
+            CONTACT=self.contact_links().replace('\n', '\n        '),
+            LEGAL='\n            '.join(links)).strip()
+
+    def privacy_owner(self):
+        b = self.business
+        rows = [('Titular', b['legal_name']), ('NIE', b['tax_id']), ('Domicilio', b['legal_locality'])]
+        fields = [f'<div><dt>{label}</dt><dd>{e(value)}</dd></div>' for label, value in rows]
+        phone = b['whatsapp']
+        display = re.sub(r'^(\+34)(\d{3})(\d{3})(\d{3})$', r'\1 \2 \3 \4', phone)
+        fields.append(f'<div><dt>WhatsApp</dt><dd><a href="https://wa.me/{phone[1:]}">{display}</a></dd></div>')
+        return '\n'.join(fields)
 
     def contact_cta(self):
         prefix='<p class="t-body">Cuéntanos qué espacio quieres transformar.</p>'
         b=self.business
         if b.get('whatsapp'):
             template = self.local_file('seo/templates/contact.html').read_text(encoding='utf-8')
-            return Template(template).substitute(WHATSAPP='https://wa.me/'+b['whatsapp'][1:]).strip()
+            return Template(template).substitute(WHATSAPP='https://wa.me/'+b['whatsapp'][1:], OWNER=e(b['legal_name'])).strip()
         if b.get('telephone'): return prefix+f'\n<a href="tel:{e(b["telephone"])}" class="btn btn--primary" data-analytics="phone_click">Llamar</a>'
         if b.get('email'): return prefix+f'\n<a href="mailto:{e(b["email"])}" class="btn btn--primary" data-analytics="email_click">Solicitar presupuesto</a>'
         return '<p class="t-body">Próximamente podrás contactar con nosotros.</p>'
@@ -316,6 +337,12 @@ class SeoManager:
     def render_html(self,p, local_preview=True):
         path=self.local_file(p['file']); source=path.read_text(encoding='utf-8')
         source=marker(source,'HEAD',self.head(p))
+        if p['type'] in ('home', 'legal'):
+            nav = self.local_file('seo/templates/navigation.html').read_text(encoding='utf-8')
+            source=marker(source,'NAV',Template(nav).substitute(HOME='' if p['type']=='home' else '/').strip())
+            source=marker(source,'FOOTER',self.footer(p))
+        if p['type']=='legal' and '<!-- SEO:PRIVACY-OWNER START -->' in source:
+            source=marker(source,'PRIVACY-OWNER',self.privacy_owner())
         if p['type']=='home':
             for filename,info in self.config.get('media',{}).items():
                 source=marker(source,'IMAGE '+filename,self.picture(filename,info))
@@ -323,7 +350,7 @@ class SeoManager:
             source = marker(source, 'ABOUT-EXPERIENCE', experience)
             source = marker(source, 'ABOUT-COPY', about_copy)
             indicators,reviews=self.conditional_sections(local_preview)
-            for name,value in [('ZONES',self.zones()),('INDICATORS',indicators),('REVIEWS',reviews),('CONTACT-CTA',self.contact_cta()),('CONTACT-LINKS',self.contact_links())]: source=marker(source,name,value)
+            for name,value in [('ZONES',self.zones()),('INDICATORS',indicators),('REVIEWS',reviews),('CONTACT-CTA',self.contact_cta())]: source=marker(source,name,value)
         return source
 
     def sitemap(self):
