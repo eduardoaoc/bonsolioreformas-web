@@ -1,4 +1,11 @@
 User-agent: *
-Allow: /
+Disallow: /admin/
+Disallow: /dashboard/
+Disallow: /api/
+Disallow: /preview/
+Disallow: /seo/
+Disallow: /docs/
+Disallow: /tests/
+Disallow: /scripts/
 
-Sitemap: https://www.bonsolioreformas.es/sitemap.xml
+Sitemap: https://bonsolioreformas.com/sitemap.xml

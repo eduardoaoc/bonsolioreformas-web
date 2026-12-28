@@ -1,0 +1,23 @@
+# Checklist — Foundation V1 / revisão V2 (17/12/2026)
+
+- [x] Auditoria da branch atual e preservação do HTML/CSS/JS estático.
+- [x] Textos em espanhol castelhano, somente nas seções existentes, sem reorganizar componentes.
+- [x] Nosotros: histórico e experiência confirmados pelo cliente; processo não duplicado.
+- [x] Title, description, canonical HTTPS .com, lang es-ES, robots, OG e Twitter.
+- [x] H1 único no HTML inicial; H2/H3 semânticos, navegação e CTAs rastreáveis.
+- [x] JSON-LD @graph, três entidades principais, ContactPoint WhatsApp; sem ratings inventados.
+- [x] Sitemap, robots e llms.txt; filtros para drafts/noindex/duplicatas.
+- [x] Redirects 301 e 404 testados no preview HTTP.
+- [x] Oito imagens com AVIF/WebP, srcset, sizes e dimensões; hero prioritário.
+- [x] Analytics preparado, inativo sem consentimento e ID; form_start/form_error/whatsapp_click sem dados pessoais; Google/Bing tokens.
+- [x] Formulário existente mantém validação e fallback sem JS; sem falsa confirmação de lead.
+- [x] Testes de geração, HTML/metadata, schema, links/assets, media, status HTTP e preview de opiniões.
+- [ ] Captura e comparação visual nas oito larguras, validação de foco, scroll, menu, formulário e ausência de overflow; Chromium indisponível neste executor.
+- [ ] Lighthouse Performance, Accessibility e SEO; CWV LCP/INP/CLS ainda não medidos.
+- [ ] Validar H1 em runtime e municípios da animação/mapa com a cobertura real; manter animação até aprovação de mudança.
+- [ ] Confirmar identidade legal, endereço publicável, telefone de chamadas, e-mail, redes e Google Business.
+- [ ] Publicar projetos e depoimentos reais após autorização; não publicar exemplo local.
+- [ ] Completar CMP/política de privacidade, configurar GA4/GTM e verificações Google/Bing.
+- [ ] Confirmar host, publicar apenas dist e verificar status reais, redirecionamentos de www/http, compressão/cache e indexação.
+- [ ] Aplicar patch e publicar nova revisão: conector GitHub só leitura.
+- [ ] Backend/CMS, persistência de leads e antispam servidor: fase futura; não há stack backend neste repo.

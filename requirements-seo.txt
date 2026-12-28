@@ -1,0 +1,4 @@
+# Build-generated image variants and validation; no production dependencies.
+Pillow>=11.3,<14
+lxml>=5,<7
+playwright>=1.50,<2
